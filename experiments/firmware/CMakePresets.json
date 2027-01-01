@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "offline",
+      "inherits": "arm-local",
+      "cacheVariables": {
+        "FW_PROFILE": "OFFLINE",
+        "FW_VERIFY_MODEL": "ON",
+        "FETCHCONTENT_FULLY_DISCONNECTED": "ON"
+      }
+    },
+    {
+      "name": "board",
+      "inherits": "offline",
+      "cacheVariables": { "FW_PROFILE": "BOARD" }
+    },
+    {
+      "name": "arm-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "MinSizeRel" }
+    },
+    {
+      "name": "arm-local",
+      "inherits": "arm-release",
+      "cacheVariables": { "FETCHCONTENT_SOURCE_DIR_BETTERM1_SDK": "${sourceDir}/../../../BetterM1-SDK" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "offline", "configurePreset": "offline" },
+    { "name": "board", "configurePreset": "board" },
+    { "name": "arm-release", "configurePreset": "arm-release" },
+    { "name": "arm-local", "configurePreset": "arm-local" }
+  ]
+}
