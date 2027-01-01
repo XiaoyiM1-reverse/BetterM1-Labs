@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SDK = Path(os.environ.get('YILOADER_SDK', ROOT.parent / 'BetterM1-SDK')).resolve()
 YL = ROOT.parent / 'YILoader'
-sys.path[:0] = list(map(str, (ROOT, ROOT/'tools', SDK/'tests/storage', HERE.parent/'hosted_elf')))
+sys.path[:0] = list(map(str, (ROOT, ROOT/'tools', ROOT/'experiments/sdk/tests/storage', HERE.parent/'hosted_elf')))
 import build_lab as lab
 import make_fat32 as fixture
 from check_lab2d_storage import run
